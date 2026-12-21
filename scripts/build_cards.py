@@ -71,15 +71,16 @@ HEAT = ["#161616", "#3a3a3a", "#6e6e6e", "#b0b0b0", "#ffffff"]  # greyscale ramp
 
 W = 830
 # Page-level timeline: when each card starts playing (seconds). Top to bottom.
-T0 = {"hero": 0.0, "activity": 0.9, "repo": 2.0, "graph": 2.0, "experience": 3.4, "publications": 3.55, "certs": 3.7, "tiles": 4.4}
+T0 = {"hero": 0.0, "activity": 0.9, "repo": 2.0, "graph": 2.0, "experience": 3.4, "publications": 3.55, "certs": 3.7, "stack": 4.4, "tiles": 6.0}
 
 FONT_FILES = {
     "sans": ROOT / "fonts" / "DMSans-latin-var.woff2",   # site body + headings (DM Sans)
     "mono": ROOT / "fonts" / "GeistMono-latin-var.woff2",  # site labels/numbers (Geist Mono)
     "script": ROOT / "fonts" / "DancingScript-latin-var.woff2",  # site accent script (Dancing Script)
+    "chakra": ROOT / "fonts" / "ChakraPetch-400-latin.woff2",  # site skill chips (Chakra Petch)
 }
-FONT_FAMILY = {"sans": "DM Sans", "mono": "Geist Mono", "script": "Dancing Script"}
-FONT_FALLBACK = {"sans": "system-ui,-apple-system,Segoe UI,sans-serif", "mono": "ui-monospace,SFMono-Regular,Menlo,monospace", "script": "cursive"}
+FONT_FAMILY = {"sans": "DM Sans", "mono": "Geist Mono", "script": "Dancing Script", "chakra": "Chakra Petch"}
+FONT_FALLBACK = {"sans": "system-ui,-apple-system,Segoe UI,sans-serif", "mono": "ui-monospace,SFMono-Regular,Menlo,monospace", "script": "cursive", "chakra": "system-ui,sans-serif"}
 
 # ───────────────────────────── fonts ─────────────────────────────
 _metrics = {}
@@ -168,7 +169,7 @@ class Card:
     def __init__(self, name, w, h, title, desc):
         self.name, self.w, self.h, self.title, self.desc = name, w, h, title, desc
         self.parts = []
-        self.chars = {"sans": set(), "mono": set(), "script": set()}
+        self.chars = {"sans": set(), "mono": set(), "script": set(), "chakra": set()}
 
     def add(self, xml):
         self.parts.append(xml)
@@ -190,11 +191,12 @@ class Card:
 
     def css(self):
         faces = "".join(
-            f"@font-face{{font-family:'{FONT_FAMILY[f]}';font-weight:100 1000;"
+            f"@font-face{{font-family:'{FONT_FAMILY[f]}';font-weight:{'400' if f == 'chakra' else '100 1000'};"
             f"src:url(data:font/woff2;base64,{subset_b64(f, ''.join(cs))}) format('woff2')}}"
             for f, cs in self.chars.items() if cs)
         base = (f".sans{{font-family:'DM Sans',{FONT_FALLBACK['sans']}}}"
                 f".script{{font-family:'Dancing Script',{FONT_FALLBACK['script']}}}"
+                f".chakra{{font-family:'Chakra Petch',{FONT_FALLBACK['chakra']}}}"
                 f".mono{{font-family:'Geist Mono',{FONT_FALLBACK['mono']};font-variant-numeric:tabular-nums}}"
                 "text{text-rendering:geometricPrecision}")
         motion = ""
@@ -523,6 +525,64 @@ def stamp_readme(cards):
     readme.write_text(text)
 
 
+SKILLS = ROOT / "data" / "skills.json"  # name + icon paths, copied from prayasmitra.dev's Skills & Technologies
+
+
+def card_stack():
+    """Skills & Technologies in the portfolio's style: bordered chips that stretch to fill each row."""
+    skills = json.loads(SKILLS.read_text())
+    pad, gap, ch, ics = 32, 8, 38, 20
+    inner = W - 2 * pad
+    for sk in skills:
+        sk["_tw"] = text_width(sk["name"], "chakra", 14)
+        sk["_w"] = sk["_tw"] + (ics + 8 if sk["paths"] else 0) + 32
+    # Pack into rows with the fewest lines, then the most even leftover space (so no lonely last chip).
+    n = len(skills)
+
+    def row_free(i, j):  # free space if skills[i:j] share one row; None if they don't fit
+        f = inner - (sum(x["_w"] for x in skills[i:j]) + gap * (j - i - 1))
+        return f if f >= 0 else None
+
+    best = {0: (0, 0.0, [])}  # prefix length -> (rows, imbalance, breaks)
+    for j in range(1, n + 1):
+        cands = []
+        for i in range(j):
+            f = row_free(i, j)
+            if f is not None and i in best:
+                r, imb, br = best[i]
+                cands.append((r + 1, imb + f * f, br + [(i, j)]))
+        if cands:
+            best[j] = min(cands, key=lambda c: (c[0], c[1]))
+    rows = [skills[i:j] for i, j in best[n][2]]
+    top = 78
+    h = top + len(rows) * (ch + gap) - gap + 22
+    c = Card("tech-stack", W, h, "Skills & Technologies", "Skills and technologies: " + ", ".join(s["name"] for s in skills))
+    t = T0["stack"]
+    c.frame()
+    c.add(f'<g {anim("rise", t)}>' + c.text(pad, 38, "Skills & Technologies", "sans", 18, 600, FG, ls="-0.3")
+          + c.text(W - pad, 37, f"{len(skills)} tools", "mono", 11, 400, MUTED, anchor="end") + "</g>")
+    c.add(f'<line x1="1" x2="{W - 1}" y1="56" y2="56" stroke="#fff" stroke-opacity=".16" stroke-dasharray="4 4"/>')
+    k = 0
+    for ri, row in enumerate(rows):
+        free = inner - (sum(s["_w"] for s in row) + gap * (len(row) - 1))
+        x, y = pad, top + ri * (ch + gap)
+        for sk in row:
+            w = sk["_w"] + free / len(row)   # flex-auto: free space shared equally
+            has = bool(sk["paths"])
+            gw = sk["_tw"] + (ics + 8 if has else 0)
+            gx = x + (w - gw) / 2             # icon + name centred in the chip
+            parts = f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{ch}" rx="6" fill="{CHIP}" stroke="{BORDER}" stroke-opacity="{BORDER_OP}"/>'
+            if has:
+                paths = "".join(f'<path d="{d}"/>' for d in sk["paths"])
+                parts += (f'<svg x="{gx:.1f}" y="{y + (ch - ics) / 2:g}" width="{ics}" height="{ics}" viewBox="{sk.get("viewBox", "0 0 24 24")}" '
+                          f'fill="{ACCENT}">{paths}</svg>')
+            parts += c.text(gx + (ics + 8 if has else 0), y + 24.5, sk["name"], "chakra", 14, 400, FG, opacity=0.85)
+            c.add(f'<g {anim("rise", t + 0.2 + k * 0.03)}>{parts}</g>')
+            x += w + gap
+            k += 1
+    return c
+
+
 def stat_specs():
     """(card name, label, count, noun, timeline key) for the stat row, in display order."""
     return [("experience", "WORK", len(INTERNSHIPS), "internships", "experience"),
@@ -530,7 +590,7 @@ def stat_specs():
             ("certifications", "LEARN", len(CERTIFICATIONS), "certifications", "certs")]
 
 
-NUM_SIZE, CARD_W, CARD_H = 80, 270, 200
+NUM_SIZE, CARD_W, CARD_H = 80, 270, 150
 
 
 def noun_size():
@@ -551,8 +611,8 @@ def card_number(name, label, n, noun, t):
     num_w = text_width(str(n), "sans", NUM_SIZE, 700)
     c.add(f'<g {anim("rise", t)}>' + c.text(24, 40, label, "mono", 11, 500, MUTED, ls="1.6")
           + f'<g {anim("nudge", t + 1.2)}>' + icon("arrow", w - 42, 24, 18, MUTED) + "</g></g>")
-    c.add(f'<g {anim("rise", t + 0.15)}>' + c.text(22, 160, str(n), "sans", NUM_SIZE, 700, FG, ls="-3")
-          + c.text(22 + num_w + 12, 160, noun, "script", noun_size(), 700, FG) + "</g>")
+    c.add(f'<g {anim("rise", t + 0.15)}>' + c.text(22, 124, str(n), "sans", NUM_SIZE, 700, FG, ls="-3")
+          + c.text(22 + num_w + 12, 124, noun, "script", noun_size(), 700, FG) + "</g>")
     return c
 
 
@@ -567,7 +627,7 @@ def main():
     cards += [card_repo(r, i, data["generated"]) for i, r in enumerate(data["repos"])]
     cards += [card_graph(data)]
     cards += [card_tile(s, ic, lab, title, i) for i, (s, _, ic, lab, title) in enumerate(TILES)]
-    cards += stat_cards()
+    cards += stat_cards() + [card_stack()]
     OUT.mkdir(exist_ok=True)
     keep = {f"{c.name}.svg" for c in cards}
     for stale in OUT.glob("repo-*.svg"):  # repo cards that are no longer featured
@@ -589,7 +649,7 @@ def main():
             "main{width:830px;margin:0 auto}main img{vertical-align:top}main>*{display:block;margin:0 0 16px;font-size:0}"
             ".row{text-align:justify;text-align-last:justify}</style><main>"
             f'<a href="#"><img src="hero.svg" width="100%"></a><a href="#"><img src="activity.svg" width="100%"></a>{repos}'
-            f'<a href="#"><img src="graph.svg" width="100%"></a><div class="row"><a href="#"><img src="experience.svg" width="32.5%"></a><a href="#"><img src="publications.svg" width="32.5%"></a><a href="#"><img src="certifications.svg" width="32.5%"></a></div>'
+            f'<a href="#"><img src="graph.svg" width="100%"></a><div class="row"><a href="#"><img src="experience.svg" width="32.5%"></a><a href="#"><img src="publications.svg" width="32.5%"></a><a href="#"><img src="certifications.svg" width="32.5%"></a></div><a href="#"><img src="tech-stack.svg" width="100%"></a>'
             f'<div class="row">{tiles}</div></main>')
 
 
