@@ -535,7 +535,7 @@ def card_stack():
     inner = W - 2 * pad
     for sk in skills:
         sk["_tw"] = text_width(sk["name"], "chakra", 14)
-        sk["_w"] = sk["_tw"] + (ics + 8 if sk["paths"] else 0) + 32
+        sk["_w"] = sk["_tw"] + (ics + 8 if sk["paths"] or sk.get("image") else 0) + 32
     # Pack into rows with the fewest lines, then the most even leftover space (so no lonely last chip).
     n = len(skills)
 
@@ -568,11 +568,14 @@ def card_stack():
         x, y = pad, top + ri * (ch + gap)
         for sk in row:
             w = sk["_w"] + free / len(row)   # flex-auto: free space shared equally
-            has = bool(sk["paths"])
+            has = bool(sk["paths"] or sk.get("image"))
             gw = sk["_tw"] + (ics + 8 if has else 0)
             gx = x + (w - gw) / 2             # icon + name centred in the chip
             parts = f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{ch}" rx="6" fill="{CHIP}" stroke="{BORDER}" stroke-opacity="{BORDER_OP}"/>'
-            if has:
+            if has and sk.get("image"):   # raster-derived white mask (no vector logo exists)
+                parts += (f'<image x="{gx:.1f}" y="{y + (ch - ics) / 2:g}" width="{ics}" height="{ics}" '
+                          f'href="{sk["image"]}" xlink:href="{sk["image"]}"/>')
+            elif has:
                 paths = "".join(f'<path d="{d}"/>' for d in sk["paths"])
                 parts += (f'<svg x="{gx:.1f}" y="{y + (ch - ics) / 2:g}" width="{ics}" height="{ics}" viewBox="{sk.get("viewBox", "0 0 24 24")}" '
                           f'fill="{ACCENT}">{paths}</svg>')

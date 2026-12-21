@@ -10,7 +10,7 @@
 <a href="https://prayasmitra.dev"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/publications.svg?v=86781ac1" alt="0 publications" width="32.5%"></a>
 <a href="https://prayasmitra.dev/certifications"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/certifications.svg?v=f154617c" alt="2 certifications" width="32.5%"></a>
 
-<a href="https://prayasmitra.dev/#skills"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/tech-stack.svg?v=69c14f2b" alt="Skills and technologies: Python, TypeScript, JavaScript, C/C++, Rust, Go, React, Next.js, FastAPI, Django, PostgreSQL, MongoDB, Docker and more" width="100%"></a>
+<a href="https://prayasmitra.dev/#skills"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/tech-stack.svg?v=16f04d44" alt="Skills and technologies: Python, TypeScript, JavaScript, C/C++, Rust, Go, React, Next.js, FastAPI, Django, PostgreSQL, MongoDB, Docker and more" width="100%"></a>
 
 <a href="https://prayasmitra.dev"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/tile-website.svg?v=3b2b5029" alt="Website: prayasmitra.dev" width="32.5%"></a>
 <a href="https://prayasmitra.dev/june-2026-resume.pdf"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/tile-resume.svg?v=699633c8" alt="Resume (PDF)" width="32.5%"></a>
