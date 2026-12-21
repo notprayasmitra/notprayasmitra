@@ -1,14 +1,14 @@
 <div align="center">
 
-<a href="https://prayasmitra.dev"><img src="./cards/hero.svg?v=ae46431d" alt="Prayas Mitra — Software Developer. I’m not lazy, I’m just in energy-saving mode..." width="100%"></a>
+<a href="https://prayasmitra.dev"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/hero.svg?v=ae46431d" alt="Prayas Mitra — Software Developer. I’m not lazy, I’m just in energy-saving mode..." width="100%"></a>
 
-<a href="https://github.com/notprayasmitra?tab=overview"><img src="./cards/activity.svg?v=42fac770" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
+<a href="https://github.com/notprayasmitra?tab=overview"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/activity.svg?v=42fac770" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
 
-<a href="https://github.com/notprayasmitra"><img src="./cards/graph.svg?v=9d90b603" alt="Contribution graph for the last year" width="100%"></a>
+<a href="https://github.com/notprayasmitra"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/graph.svg?v=9d90b603" alt="Contribution graph for the last year" width="100%"></a>
 
-<a href="https://prayasmitra.dev/experience"><img src="./cards/experience.svg?v=1699ef5e" alt="4 internships" width="32.5%"></a>
-<a href="https://prayasmitra.dev"><img src="./cards/publications.svg?v=d8ea2af9" alt="0 publications" width="32.5%"></a>
-<a href="https://prayasmitra.dev/certifications"><img src="./cards/certifications.svg?v=5546c3cf" alt="2 certifications" width="32.5%"></a>
+<a href="https://prayasmitra.dev/experience"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/experience.svg?v=1699ef5e" alt="4 internships" width="32.5%"></a>
+<a href="https://prayasmitra.dev"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/publications.svg?v=d8ea2af9" alt="0 publications" width="32.5%"></a>
+<a href="https://prayasmitra.dev/certifications"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/certifications.svg?v=5546c3cf" alt="2 certifications" width="32.5%"></a>
 
 <h3>Tech Stack</h3>
 
@@ -38,9 +38,9 @@
 <img src="https://img.shields.io/badge/Render-%46E3B7.svg?style=for-the-badge&logo=render&logoColor=white" alt="Render">
 </p>
 
-<a href="https://prayasmitra.dev"><img src="./cards/tile-website.svg?v=1b9c7366" alt="Website: prayasmitra.dev" width="32.5%"></a>
-<a href="https://prayasmitra.dev/june-2026-resume.pdf"><img src="./cards/tile-resume.svg?v=fe2d8391" alt="Resume (PDF)" width="32.5%"></a>
-<a href="mailto:notprayasmitra@proton.me"><img src="./cards/tile-contact.svg?v=51c54b15" alt="Say hello by email" width="32.5%"></a>
+<a href="https://prayasmitra.dev"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/tile-website.svg?v=1b9c7366" alt="Website: prayasmitra.dev" width="32.5%"></a>
+<a href="https://prayasmitra.dev/june-2026-resume.pdf"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/tile-resume.svg?v=fe2d8391" alt="Resume (PDF)" width="32.5%"></a>
+<a href="mailto:notprayasmitra@proton.me"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/tile-contact.svg?v=51c54b15" alt="Say hello by email" width="32.5%"></a>
 
 </div>
 

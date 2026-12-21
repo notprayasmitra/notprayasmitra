@@ -502,17 +502,24 @@ def card_graph(data):
     return c
 
 
-def stamp_readme(cards):
-    """Append ?v=<content hash> to each card URL in README.md.
+RAW = f"https://raw.githubusercontent.com/{LOGIN}/{LOGIN}/main/cards"
 
-    GitHub serves README images through a caching proxy keyed by URL, so an unchanged URL can
-    show a stale card for a long time. A new hash is a new URL, i.e. a guaranteed fresh fetch.
+
+def stamp_readme(cards):
+    """Point each card at its absolute raw URL and append ?v=<content hash>.
+
+    A relative ./cards/x.svg is redirected by github.com to raw.githubusercontent.com with the
+    query string dropped, so every version of a card shares one browser-cache entry for up to
+    5 minutes (or longer in some browsers). An absolute raw URL keeps the query, so a changed
+    card is a new URL for the browser and for GitHub's image proxy. (GitHub's CDN itself still
+    caches a path for up to ~5 minutes after a push.)
     """
     readme = ROOT / "README.md"
     text = readme.read_text()
     for c in cards:
         h = hashlib.sha1((OUT / f"{c.name}.svg").read_bytes()).hexdigest()[:8]
-        text = re.sub(rf"(\./cards/{re.escape(c.name)}\.svg)(\?v=[0-9a-f]+)?", rf"\1?v={h}", text)
+        pat = rf'(?:\./cards|{re.escape(RAW)})/{re.escape(c.name)}\.svg(?:\?v=[0-9a-f]+)?'
+        text = re.sub(pat, f"{RAW}/{c.name}.svg?v={h}", text)
     readme.write_text(text)
 
 
