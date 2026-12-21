@@ -516,32 +516,41 @@ def stamp_readme(cards):
     readme.write_text(text)
 
 
-def card_number(name, label, n, noun, link_title, t):
-    """Big-number card (270x200): label + arrow on top, '<n> <noun>' at the bottom. Numbers only."""
-    w, h = 270, 200
+def stat_specs():
+    """(card name, label, count, noun, timeline key) for the stat row, in display order."""
+    return [("experience", "WORK", len(INTERNSHIPS), "internships", "experience"),
+            ("publications", "WRITE", PUBLICATIONS, "publications", "publications"),
+            ("certifications", "LEARN", len(CERTIFICATIONS), "certifications", "certs")]
+
+
+NUM_SIZE, CARD_W, CARD_H = 80, 270, 200
+
+
+def noun_size():
+    """One noun size for the whole row: the largest that fits the widest number+noun pair."""
+    size = 34
+    while size > 16 and any(
+            text_width(str(n), "sans", NUM_SIZE, 700) + 12 + text_width(noun, "script", size, 700) > CARD_W - 44
+            for _, _, n, noun, _ in stat_specs()):
+        size -= 0.5
+    return size
+
+
+def card_number(name, label, n, noun, t):
+    """Big-number card: label + arrow on top, '<n> <noun>' at the bottom. All cards in the row are identical in size and type."""
+    w, h = CARD_W, CARD_H
     c = Card(name, w, h, f"{n} {noun}", f"{n} {noun}")
     c.frame()
-    num_w = text_width(str(n), "sans", 84, 700)
-    size = 32
-    while num_w + 12 + text_width(noun, "script", size, 700) > w - 48 and size > 18:
-        size -= 1
+    num_w = text_width(str(n), "sans", NUM_SIZE, 700)
     c.add(f'<g {anim("rise", t)}>' + c.text(24, 40, label, "mono", 11, 500, MUTED, ls="1.6")
           + f'<g {anim("nudge", t + 1.2)}>' + icon("arrow", w - 42, 24, 18, MUTED) + "</g></g>")
-    c.add(f'<g {anim("rise", t + 0.15)}>' + c.text(22, 160, str(n), "sans", 84, 700, FG, ls="-3")
-          + c.text(22 + num_w + 12, 160, noun, "script", size, 700, FG) + "</g>")
+    c.add(f'<g {anim("rise", t + 0.15)}>' + c.text(22, 160, str(n), "sans", NUM_SIZE, 700, FG, ls="-3")
+          + c.text(22 + num_w + 12, 160, noun, "script", noun_size(), 700, FG) + "</g>")
     return c
 
 
-def card_experience():
-    return card_number("experience", "WORK", len(INTERNSHIPS), "internships", "Internships", T0["experience"])
-
-
-def card_publications():
-    return card_number("publications", "WRITE", PUBLICATIONS, "publications", "Publications", T0["publications"])
-
-
-def card_certs():
-    return card_number("certifications", "LEARN", len(CERTIFICATIONS), "certifications", "Certifications", T0["certs"])
+def stat_cards():
+    return [card_number(name, label, n, noun, T0[key]) for name, label, n, noun, key in stat_specs()]
 
 
 # ───────────────────────────── main ─────────────────────────────
@@ -551,7 +560,7 @@ def main():
     cards += [card_repo(r, i, data["generated"]) for i, r in enumerate(data["repos"])]
     cards += [card_graph(data)]
     cards += [card_tile(s, ic, lab, title, i) for i, (s, _, ic, lab, title) in enumerate(TILES)]
-    cards += [card_experience(), card_publications(), card_certs()]
+    cards += stat_cards()
     OUT.mkdir(exist_ok=True)
     keep = {f"{c.name}.svg" for c in cards}
     for stale in OUT.glob("repo-*.svg"):  # repo cards that are no longer featured

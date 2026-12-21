@@ -4,5 +4,5 @@
 <defs></defs>
 <rect x=".5" y=".5" width="269" height="199" rx="16" fill="#0a0a0a" stroke="#ffffff" stroke-opacity="0.09"/>
 <g class="a rise" style="--d:3.40s"><text x="24" y="40" class="mono" font-size="11" font-weight="500" fill="#8f8f8f" letter-spacing="1.6">WORK</text><g class="a nudge" style="--d:4.60s"><g transform="translate(228 24) scale(0.7500)" fill="none" stroke="#8f8f8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></g></g></g>
-<g class="a rise" style="--d:3.55s"><text x="22" y="160" class="sans" font-size="84" font-weight="700" fill="#ededed" letter-spacing="-3">4</text><text x="86.8236" y="160" class="script" font-size="32" font-weight="700" fill="#ededed">internships</text></g>
+<g class="a rise" style="--d:3.55s"><text x="22" y="160" class="sans" font-size="80" font-weight="700" fill="#ededed" letter-spacing="-3">4</text><text x="84.3082" y="160" class="script" font-size="34" font-weight="700" fill="#ededed">internships</text></g>
 </svg>
