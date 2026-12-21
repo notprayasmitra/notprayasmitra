@@ -2,9 +2,9 @@
 
 <a href="https://prayasmitra.dev"><img src="./cards/hero.svg?v=ae46431d" alt="Prayas Mitra — Software Developer. I’m not lazy, I’m just in energy-saving mode..." width="100%"></a>
 
-<a href="https://github.com/notprayasmitra?tab=overview"><img src="./cards/activity.svg?v=73804d0e" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
+<a href="https://github.com/notprayasmitra?tab=overview"><img src="./cards/activity.svg?v=bedb57aa" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
 
-<a href="https://github.com/notprayasmitra"><img src="./cards/graph.svg?v=aef0debe" alt="Contribution graph for the last year" width="100%"></a>
+<a href="https://github.com/notprayasmitra"><img src="./cards/graph.svg?v=5c6433e5" alt="Contribution graph for the last year" width="100%"></a>
 
 <a href="https://prayasmitra.dev/experience"><img src="./cards/experience.svg?v=98d4104f" alt="4 internships" width="32.5%"></a>
 <a href="https://prayasmitra.dev"><img src="./cards/publications.svg?v=f1dd1e1d" alt="0 publications" width="32.5%"></a>
