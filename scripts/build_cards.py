@@ -44,8 +44,8 @@ PORTRAIT = ROOT / "images" / "avatar.jpg"  # optional: delete the file to drop t
 
 # (file stem, link, icon, small label, title). Rendered at 270x112, shown at width 32.5%.
 TILES = [
-    ("tile-website", SITE, "globe", "WEBSITE", "prayasmitra.dev"),
-    ("tile-resume", f"{SITE}/june-2026-resume.pdf", "file", "DOWNLOAD · PDF", "Resume"),
+    ("tile-website", SITE, "globe", "PORTFOLIO", "prayasmitra.dev"),
+    ("tile-resume", f"{SITE}/resume", "file", "DOWNLOAD · PDF", "Resume"),
     ("tile-contact", "mailto:notprayasmitra@proton.me", "mail", "CONTACT", "Say hello"),
 ]
 # Stat cards, from prayasmitra.dev/experience, /certifications and the Publications section ("Upcoming").
