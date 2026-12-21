@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://prayasmitra.dev"><img src="./cards/hero.svg" alt="Prayas Mitra — Software Developer. If an idea pops into my mind, I'll probably build it and ship it." width="100%"></a>
+<a href="https://prayasmitra.dev"><img src="./cards/hero.svg" alt="Prayas Mitra — Software Developer. I’m not lazy, I’m just in energy-saving mode..." width="100%"></a>
 
 <a href="https://prayasmitra.dev"><img src="./cards/tile-website.svg" alt="Website: prayasmitra.dev" width="32.5%"></a>
 <a href="https://prayasmitra.dev/june-2026-resume.pdf"><img src="./cards/tile-resume.svg" alt="Resume (PDF)" width="32.5%"></a>
