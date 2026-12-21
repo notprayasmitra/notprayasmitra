@@ -1,47 +1,31 @@
-<p align="center">
-  <img src="./images/minimalist-banner.png" alt="Minimalist Banner" width="100%">
-</p>
+<div align="center">
 
-# Hi there, I'm Prayas Mitra 👋
+<a href="https://prayasmitra.dev"><img src="./cards/hero.svg" alt="Prayas Mitra — Software Developer. If an idea pops into my mind, I'll probably build it and ship it." width="100%"></a>
 
-### About Me
-I am a Computer Science & Engineering student at **SRM Institute of Science and Technology, Chennai**. 
+<a href="https://prayasmitra.dev"><img src="./cards/tile-website.svg" alt="Website: prayasmitra.dev" width="32.5%"></a>
+<a href="https://prayasmitra.dev/june-2026-resume.pdf"><img src="./cards/tile-resume.svg" alt="Resume (PDF)" width="32.5%"></a>
+<a href="mailto:notprayasmitra@proton.me"><img src="./cards/tile-contact.svg" alt="Say hello by email" width="32.5%"></a>
 
-I'm a software developer who's constantly learning new stuff, and trying to build useful stuff with the new stuff that I learnt. Hope that makes sense :) 
+<a href="https://github.com/notprayasmitra?tab=overview"><img src="./cards/activity.svg" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
 
-If an idea pops into my mind, I'll probably build it and ship it.
+<a href="https://github.com/notprayasmitra/api-resilience"><img src="./cards/repo-api-resilience.svg" alt="api-resilience repository" width="100%"></a>
+<a href="https://github.com/notprayasmitra/winterhacks26-snow-triage"><img src="./cards/repo-winterhacks26-snow-triage.svg" alt="winterhacks26-snow-triage repository" width="100%"></a>
+<a href="https://github.com/notprayasmitra/folder-color-switcher"><img src="./cards/repo-folder-color-switcher.svg" alt="folder-color-switcher repository" width="100%"></a>
 
-### Fun Facts
+<a href="https://github.com/notprayasmitra"><img src="./cards/graph.svg" alt="Contribution graph for the last year" width="100%"></a>
+
+</div>
+
+<details>
+<summary>More about me</summary>
+
+I'm a Computer Science & Engineering student at **SRM Institute of Science and Technology, Chennai**.
+
 * Got my first degree in **Hindustani Classical Music (Vocal)** even before graduating high school.
 * Managed to survive **three accidents** before turning 18.
 * Huge anime fan — my absolute favorite is **Attack on Titan**.
 * I have a weird superpower: I usually fall asleep *after* drinking coffee.
 
-<br />
+**Tech stack:** C++ · .NET · JavaScript · TypeScript · React · Next.js · Node.js · Express · Python · FastAPI · Streamlit · NumPy · Pandas · Prisma · MongoDB · MySQL · MariaDB · PostgreSQL · Git · Docker · Postman · Vercel · Render
 
-# Tech Stack:
-![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) 
-![.Net](https://img.shields.io/badge/.NET-5C2D91?style=for-the-badge&logo=.net&logoColor=white) 
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) 
-![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) 
-![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) 
-![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) 
-![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) 
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) 
-![Streamlit](https://img.shields.io/badge/Streamlit-%23FE4B4B.svg?style=for-the-badge&logo=streamlit&logoColor=white) 
-![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi) 
-![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) 
-![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) 
-![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white) 
-![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) 
-![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) 
-![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white) 
-![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) 
-![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) 
-![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) 
-![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white) 
-![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) 
-![Render](https://img.shields.io/badge/Render-%46E3B7.svg?style=for-the-badge&logo=render&logoColor=white) 
-
----
+</details>
