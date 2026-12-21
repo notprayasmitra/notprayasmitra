@@ -349,14 +349,14 @@ def card_tile(stem, icon_name, label, title, idx):
 
 
 def card_activity(data):
-    h = 308
+    h = 316
     days = data["days"]
-    today = days[-1][0]
-    months = months_back(today, 12)
+    # One bar per calendar month touched by the data window; the first and last are partial, so the
+    # bars always add up to exactly the same total as the contribution graph.
+    months = list(dict.fromkeys((d.year, d.month) for d, _ in days))
     totals = {m: 0 for m in months}
     for d, n in days:
-        if (d.year, d.month) in totals:
-            totals[(d.year, d.month)] += n
+        totals[(d.year, d.month)] += n
     vals = [totals[m] for m in months]
     total = sum(vals)
     cur, longest = streaks(days)
@@ -368,9 +368,9 @@ def card_activity(data):
     t = T0["activity"]
     c.frame()
     c.add(f'<g {anim("rise", t)}>' + c.text(32, 46, "Contributions per month", "sans", 17, 600, FG, ls="-0.2")
-          + c.text(32, 66, f"{total:,} in the last 12 months · current month to date", "mono", 11, 400, MUTED) + "</g>")
+          + c.text(32, 66, f"{total:,} in the last year · first and last months are partial", "mono", 11, 400, MUTED) + "</g>")
     # Plot area
-    x0, pitch, bw, top, bot = 66, 40, 26, 100, 262
+    x0, pitch, bw, top, bot = 66, 37, 24, 100, 262
     mx = max(vals) or 1
     step = next(s for s in [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000] if math.ceil(mx / s) <= 4)
     ymax = math.ceil(mx / step) * step
@@ -378,7 +378,7 @@ def card_activity(data):
     grid = []
     for v in range(0, ymax + 1, step):
         y = bot - v * sy
-        grid.append(f'<line x1="{x0 - 8}" x2="{x0 + 12 * pitch - 8}" y1="{y:.1f}" y2="{y:.1f}" stroke="#fff" '
+        grid.append(f'<line x1="{x0 - 8}" x2="{x0 + len(months) * pitch - 8}" y1="{y:.1f}" y2="{y:.1f}" stroke="#fff" '
                     f'stroke-opacity="{.22 if v == 0 else .07}"/>')
         grid.append(c.text(x0 - 16, y + 3.5, str(v), "mono", 10, 400, SUBTLE, anchor="end"))
     c.add(f'<g {anim("fade", t + 0.1)}>' + "".join(grid) + "</g>")
@@ -394,9 +394,11 @@ def card_activity(data):
             c.add(f'<path d="{d_}" fill="{ACCENT}" {anim("grow", t + 0.25 + i * 0.05)}/>')
         lab = date(yy, mm, 1).strftime("%b")
         c.add(c.text(x + bw / 2, bot + 20, lab, "mono", 10.5, 500 if last else 400, FG if last else MUTED, anchor="middle"))
+        if i == 0 or mm == 1:  # year under the first bar and under each January
+            c.add(c.text(x + bw / 2, bot + 34, str(yy), "mono", 9.5, 400, SUBTLE, anchor="middle"))
         if i in (peak, len(vals) - 1) and v:
             ly = bot - bh - 7
-            c.add(f'<g {anim("fade", t + 0.25 + 12 * 0.05 + 0.1)}>' + c.text(x + bw / 2, ly, str(v), "mono", 11, 500, FG, anchor="middle") + "</g>")
+            c.add(f'<g {anim("fade", t + 0.25 + len(months) * 0.05 + 0.1)}>' + c.text(x + bw / 2, ly, str(v), "mono", 11, 500, FG, anchor="middle") + "</g>")
         if last and bh > 0:  # decorative pulse on the current month's bar
             c.add(smil(f'<circle class="smil" cx="{x + bw / 2}" cy="{bot - bh:.1f}" r="3" fill="{ACCENT}">'
                        '<animate attributeName="r" values="3;9;3" dur="2.4s" repeatCount="indefinite"/>'

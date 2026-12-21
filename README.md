@@ -2,7 +2,7 @@
 
 <a href="https://prayasmitra.dev"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/hero.svg?v=d4df5db2" alt="Prayas Mitra — Software Developer. I’m not lazy, I’m just in energy-saving mode..." width="100%"></a>
 
-<a href="https://github.com/notprayasmitra?tab=overview"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/activity.svg?v=0c6a750b" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
+<a href="https://github.com/notprayasmitra?tab=overview"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/activity.svg?v=2b08663b" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
 
 <a href="https://github.com/notprayasmitra"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/graph.svg?v=154d74ea" alt="Contribution graph for the last year" width="100%"></a>
 
