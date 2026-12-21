@@ -6,9 +6,9 @@
 <a href="https://prayasmitra.dev/june-2026-resume.pdf"><img src="./cards/tile-resume.svg?v=67966b2b" alt="Resume (PDF)" width="32.5%"></a>
 <a href="mailto:notprayasmitra@proton.me"><img src="./cards/tile-contact.svg?v=e1d0d3ab" alt="Say hello by email" width="32.5%"></a>
 
-<a href="https://github.com/notprayasmitra?tab=overview"><img src="./cards/activity.svg?v=ef813b8b" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
+<a href="https://github.com/notprayasmitra?tab=overview"><img src="./cards/activity.svg?v=a0f36fba" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
 
-<a href="https://github.com/notprayasmitra"><img src="./cards/graph.svg?v=451fbe16" alt="Contribution graph for the last year" width="100%"></a>
+<a href="https://github.com/notprayasmitra"><img src="./cards/graph.svg?v=e66e1245" alt="Contribution graph for the last year" width="100%"></a>
 
 </div>
 
