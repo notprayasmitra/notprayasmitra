@@ -13,7 +13,7 @@
 <a href="https://prayasmitra.dev/#skills"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/tech-stack.svg?v=16f04d44" alt="Skills and technologies: Python, TypeScript, JavaScript, C/C++, Rust, Go, React, Next.js, FastAPI, Django, PostgreSQL, MongoDB, Docker and more" width="100%"></a>
 
 <a href="https://prayasmitra.dev"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/tile-website.svg?v=60cb3aee" alt="Portfolio: prayasmitra.dev" width="32.5%"></a>
-<a href="https://prayasmitra.dev/resume"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/tile-resume.svg?v=699633c8" alt="Resume (PDF)" width="32.5%"></a>
+<a href="https://github.com/notprayasmitra/notprayasmitra/blob/main/Prayas_Mitra_Resume.pdf"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/tile-resume.svg?v=699633c8" alt="Resume (PDF)" width="32.5%"></a>
 <a href="mailto:notprayasmitra@proton.me"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/tile-contact.svg?v=723b0a39" alt="Say hello by email" width="32.5%"></a>
 
 </div>
