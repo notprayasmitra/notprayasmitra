@@ -16,8 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LOGIN = "notprayasmitra"
-# Featured repos, in display order. Keep in sync with FEATURED in build_cards.py.
-FEATURED = ["api-resilience", "winterhacks26-snow-triage", "folder-color-switcher"]
+# Featured repos, in display order (cards are rendered for whatever is in data/profile.json).
+FEATURED = []  # repo names to show as cards; empty = no repo cards
 OUT = Path(__file__).resolve().parent.parent / "data" / "profile.json"
 
 QUERY = """
@@ -31,11 +31,7 @@ query($login: String!) {
       }
     }
   }
-  repos: repositoryOwner(login: $login) {
-    ... on User {
-      %s
-    }
-  }
+%s
 }
 """
 
@@ -63,7 +59,8 @@ def main():
         f"primaryLanguage {{ name color }} }}"
         for i, n in enumerate(FEATURED)
     )
-    data = gql(QUERY % aliases, {"login": LOGIN}, token)
+    repo_block = f"repos: repositoryOwner(login: $login) {{ ... on User {{ {aliases} }} }}" if FEATURED else ""
+    data = gql(QUERY % repo_block, {"login": LOGIN}, token)
     cal = data["user"]["contributionsCollection"]["contributionCalendar"]
     days = [
         {"date": d["date"], "count": d["contributionCount"]}
@@ -72,7 +69,7 @@ def main():
     ]
     repos = []
     for i in range(len(FEATURED)):
-        r = data["repos"].get(f"r{i}")
+        r = (data.get("repos") or {}).get(f"r{i}")
         if not r:
             print(f"warning: repo {FEATURED[i]} not visible, skipped", file=sys.stderr)
             continue

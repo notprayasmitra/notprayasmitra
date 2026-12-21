@@ -8,10 +8,6 @@
 
 <a href="https://github.com/notprayasmitra?tab=overview"><img src="./cards/activity.svg" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
 
-<a href="https://github.com/notprayasmitra/api-resilience"><img src="./cards/repo-api-resilience.svg" alt="api-resilience repository" width="100%"></a>
-<a href="https://github.com/notprayasmitra/winterhacks26-snow-triage"><img src="./cards/repo-winterhacks26-snow-triage.svg" alt="winterhacks26-snow-triage repository" width="100%"></a>
-<a href="https://github.com/notprayasmitra/folder-color-switcher"><img src="./cards/repo-folder-color-switcher.svg" alt="folder-color-switcher repository" width="100%"></a>
-
 <a href="https://github.com/notprayasmitra"><img src="./cards/graph.svg" alt="Contribution graph for the last year" width="100%"></a>
 
 </div>

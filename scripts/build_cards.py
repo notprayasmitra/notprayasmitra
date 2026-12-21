@@ -37,7 +37,7 @@ LOGIN = "notprayasmitra"
 SITE = "https://prayasmitra.dev"
 NAME = "Prayas Mitra"
 KICKER = "SOFTWARE DEVELOPER"
-TAGLINE = "If an idea pops into my mind, I'll probably build it and ship it."
+TAGLINE = "I'm not lazy, I'm just in energy-saving mode."
 PORTRAIT = ROOT / "images" / "avatar.jpg"  # optional: delete the file to drop the portrait
 
 # (file stem, link, icon, small label, title). Rendered at 270x112, shown at width 32.5%.
@@ -58,9 +58,9 @@ DESC_FALLBACK = {
 # Palette: the default dark theme of prayasmitra.dev (CSS custom properties, verbatim).
 BG, CHIP = "#0a0a0a", "#111111"   # --card, --chip
 FG, MUTED, SUBTLE = "#ededed", "#8f8f8f", "#5c5c5c"
-ACCENT = "#f0a35e"
+ACCENT = "#ffffff"
 BORDER = "#ffffff"; BORDER_OP = 0.09            # --border: #ffffff17
-HEAT = ["#161616", "#4a2f1c", "#8a5228", "#c47a3e", "#f0a35e"]  # --heat-0..4
+HEAT = ["#161616", "#3a3a3a", "#6e6e6e", "#b0b0b0", "#ffffff"]  # greyscale ramp ending in the accent
 
 W = 830
 # Page-level timeline: when each card starts playing (seconds). Top to bottom.
@@ -287,7 +287,7 @@ def card_hero():
     has_portrait = PORTRAIT.exists()
     c.frame(
         f'<radialGradient id="glow" cx="{cx}" cy="{cy}" r="320" gradientUnits="userSpaceOnUse">'
-        f'<stop offset="0" stop-color="{ACCENT}" stop-opacity=".20"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient>'
+        f'<stop offset="0" stop-color="{ACCENT}" stop-opacity=".09"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient>'
         '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#fff" fill-opacity=".07"/></pattern>'
         f'<clipPath id="card"><rect width="{W}" height="{h}" rx="16"/></clipPath>'
         f'<clipPath id="face"><circle cx="{cx}" cy="{cy}" r="62"/></clipPath>')
@@ -504,6 +504,10 @@ def main():
     cards += [card_repo(r, i, data["generated"]) for i, r in enumerate(data["repos"])]
     cards += [card_graph(data)]
     OUT.mkdir(exist_ok=True)
+    keep = {f"{c.name}.svg" for c in cards}
+    for stale in OUT.glob("repo-*.svg"):  # repo cards that are no longer featured
+        if stale.name not in keep:
+            stale.unlink()
     for c in cards:
         (OUT / f"{c.name}.svg").write_text(c.render())
     sizes = ", ".join(f"{c.name} {len((OUT / (c.name + '.svg')).read_bytes()) // 1024}K" for c in cards)
