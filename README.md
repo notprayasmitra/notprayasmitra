@@ -9,9 +9,9 @@
 <a href="https://prayasmitra.dev/experience"><img src="./cards/experience.svg?v=3794917f" alt="4 internships completed: Skylabs, IADQGA, IOCL and SAARC Masts, plus 1 open-source role" width="49.2%"></a>
 <a href="https://prayasmitra.dev/certifications"><img src="./cards/certifications.svg?v=e1f6c869" alt="2 certifications completed: Microsoft Elevate and Applied Skills in AI agents, plus 1 course" width="49.2%"></a>
 
-<a href="https://prayasmitra.dev"><img src="./cards/tile-website.svg?v=b3997a86" alt="Website: prayasmitra.dev" width="32.5%"></a>
-<a href="https://prayasmitra.dev/june-2026-resume.pdf"><img src="./cards/tile-resume.svg?v=3bfd057a" alt="Resume (PDF)" width="32.5%"></a>
-<a href="mailto:notprayasmitra@proton.me"><img src="./cards/tile-contact.svg?v=a7747a52" alt="Say hello by email" width="32.5%"></a>
+<a href="https://prayasmitra.dev"><img src="./cards/tile-website.svg?v=83f99439" alt="Website: prayasmitra.dev" width="32.5%"></a>
+<a href="https://prayasmitra.dev/june-2026-resume.pdf"><img src="./cards/tile-resume.svg?v=616059e7" alt="Resume (PDF)" width="32.5%"></a>
+<a href="mailto:notprayasmitra@proton.me"><img src="./cards/tile-contact.svg?v=01dfea55" alt="Say hello by email" width="32.5%"></a>
 
 </div>
 

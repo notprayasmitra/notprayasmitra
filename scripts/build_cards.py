@@ -342,9 +342,6 @@ def card_tile(stem, icon_name, label, title, idx):
           + c.text(64, 28, label, "mono", 9.5, 500, MUTED, ls="1.5")
           + c.text(64, 47, title, "sans", 16, 600, FG, ls="-0.2")
           + f'<g {anim("nudge", t + 1.2)}>' + icon("arrow", w - 34, 22, 18, SUBTLE) + "</g></g>")
-    c.add(f'<rect x="1" y="{h - 3}" width="{w - 2}" height="2" fill="{ACCENT}" fill-opacity=".85" {anim("growx", t + 0.35)} '
-          f'clip-path="url(#edge)"/>')
-    c.parts.insert(0, f'<defs><clipPath id="edge"><rect x="1" y="{h - 20}" width="{w - 2}" height="19" rx="14"/></clipPath></defs>')
     return c
 
 
