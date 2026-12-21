@@ -48,11 +48,10 @@ TILES = [
     ("tile-resume", f"{SITE}/june-2026-resume.pdf", "file", "DOWNLOAD · PDF", "Resume"),
     ("tile-contact", "mailto:notprayasmitra@proton.me", "mail", "CONTACT", "Say hello"),
 ]
-# Stat cards, from prayasmitra.dev/experience and /certifications. (name shown on a chip, start/issue month)
-INTERNSHIPS = [("Skylabs", "2026-10"), ("IADQGA", "2026-07"), ("IOCL", "2026-05"), ("SAARC Masts", "2025-09")]
-OPEN_SOURCE_ROLES = 1   # Noctalia (not counted as an internship)
-CERTIFICATIONS = [("Microsoft Elevate", "2026-09"), ("Applied Skills · AI Agents", "2025-12")]
-COURSES = 1             # Coursera ML Specialization (not counted as a certification)
+# Stat cards, from prayasmitra.dev/experience, /certifications and the Publications section ("Upcoming").
+INTERNSHIPS = ["Skylabs", "IADQGA", "IOCL", "SAARC Masts"]
+PUBLICATIONS = 0        # raise this when something is published
+CERTIFICATIONS = ["Microsoft Elevate", "Microsoft Applied Skills: AI research agents"]
 
 # Shown when GitHub has no description for the repo (copy from the portfolio site).
 DESC_FALLBACK = {
@@ -72,14 +71,15 @@ HEAT = ["#161616", "#3a3a3a", "#6e6e6e", "#b0b0b0", "#ffffff"]  # greyscale ramp
 
 W = 830
 # Page-level timeline: when each card starts playing (seconds). Top to bottom.
-T0 = {"hero": 0.0, "activity": 0.9, "repo": 2.0, "graph": 2.0, "experience": 3.4, "certs": 3.6, "tiles": 4.4}
+T0 = {"hero": 0.0, "activity": 0.9, "repo": 2.0, "graph": 2.0, "experience": 3.4, "publications": 3.55, "certs": 3.7, "tiles": 4.4}
 
 FONT_FILES = {
     "sans": ROOT / "fonts" / "DMSans-latin-var.woff2",   # site body + headings (DM Sans)
     "mono": ROOT / "fonts" / "GeistMono-latin-var.woff2",  # site labels/numbers (Geist Mono)
+    "script": ROOT / "fonts" / "DancingScript-latin-var.woff2",  # site accent script (Dancing Script)
 }
-FONT_FAMILY = {"sans": "DM Sans", "mono": "Geist Mono"}
-FONT_FALLBACK = {"sans": "system-ui,-apple-system,Segoe UI,sans-serif", "mono": "ui-monospace,SFMono-Regular,Menlo,monospace"}
+FONT_FAMILY = {"sans": "DM Sans", "mono": "Geist Mono", "script": "Dancing Script"}
+FONT_FALLBACK = {"sans": "system-ui,-apple-system,Segoe UI,sans-serif", "mono": "ui-monospace,SFMono-Regular,Menlo,monospace", "script": "cursive"}
 
 # ───────────────────────────── fonts ─────────────────────────────
 _metrics = {}
@@ -168,7 +168,7 @@ class Card:
     def __init__(self, name, w, h, title, desc):
         self.name, self.w, self.h, self.title, self.desc = name, w, h, title, desc
         self.parts = []
-        self.chars = {"sans": set(), "mono": set()}
+        self.chars = {"sans": set(), "mono": set(), "script": set()}
 
     def add(self, xml):
         self.parts.append(xml)
@@ -194,6 +194,7 @@ class Card:
             f"src:url(data:font/woff2;base64,{subset_b64(f, ''.join(cs))}) format('woff2')}}"
             for f, cs in self.chars.items() if cs)
         base = (f".sans{{font-family:'DM Sans',{FONT_FALLBACK['sans']}}}"
+                f".script{{font-family:'Dancing Script',{FONT_FALLBACK['script']}}}"
                 f".mono{{font-family:'Geist Mono',{FONT_FALLBACK['mono']};font-variant-numeric:tabular-nums}}"
                 "text{text-rendering:geometricPrecision}")
         motion = ""
@@ -515,44 +516,32 @@ def stamp_readme(cards):
     readme.write_text(text)
 
 
-def month_label(ym):
-    return datetime.strptime(ym, "%Y-%m").strftime("%b %Y")
-
-
-def card_stat(name, label, icon_name, items, noun, extra, t):
-    """Side-by-side stat card (410x170): big count, what it counts, extra note, one chip per item."""
-    w, h = 410, 170
-    n = len(items)
-    since = month_label(min(d for _, d in items))
-    c = Card(name, w, h, f"{n} {noun} completed",
-             f"{n} {noun} completed since {since}: " + ", ".join(i for i, _ in items) + f". {extra}")
+def card_number(name, label, n, noun, link_title, t):
+    """Big-number card (270x200): label + arrow on top, '<n> <noun>' at the bottom. Numbers only."""
+    w, h = 270, 200
+    c = Card(name, w, h, f"{n} {noun}", f"{n} {noun}")
     c.frame()
-    c.add(f'<g {anim("rise", t)}>'
-          f'<rect x="22" y="20" width="30" height="30" rx="9" fill="{CHIP}" stroke="{BORDER}" stroke-opacity="{BORDER_OP}"/>'
-          + icon(icon_name, 28, 26, 18, FG, 1.6)
-          + c.text(64, 39, label, "mono", 11, 500, MUTED, ls="1.6")
-          + c.text(w - 24, 39, f"since {since}", "mono", 11, 400, SUBTLE, anchor="end") + "</g>")
-    c.add(f'<g {anim("rise", t + 0.15)}>' + c.text(22, 107, str(n), "sans", 64, 700, FG, ls="-2")
-          + c.text(22 + text_width(str(n), "sans", 64, 700) + 16, 91, noun, "sans", 18, 600, FG)
-          + c.text(22 + text_width(str(n), "sans", 64, 700) + 16, 110, "completed", "sans", 14, 400, MUTED)
-          + c.text(w - 24, 107, extra, "mono", 11, 400, MUTED, anchor="end") + "</g>")
-    x = 22
-    for i, (nm, _) in enumerate(items):
-        cw = text_width(nm, "mono", 11) + 22
-        c.add(f'<g {anim("rise", t + 0.35 + i * 0.1)}><rect x="{x:g}" y="130" width="{cw:.1f}" height="24" rx="12" fill="{CHIP}" '
-              f'stroke="{BORDER}" stroke-opacity="{BORDER_OP}"/>' + c.text(x + cw / 2, 146, nm, "mono", 11, 400, FG, anchor="middle") + "</g>")
-        x += cw + 8
+    num_w = text_width(str(n), "sans", 84, 700)
+    size = 32
+    while num_w + 12 + text_width(noun, "script", size, 700) > w - 48 and size > 18:
+        size -= 1
+    c.add(f'<g {anim("rise", t)}>' + c.text(24, 40, label, "mono", 11, 500, MUTED, ls="1.6")
+          + f'<g {anim("nudge", t + 1.2)}>' + icon("arrow", w - 42, 24, 18, MUTED) + "</g></g>")
+    c.add(f'<g {anim("rise", t + 0.15)}>' + c.text(22, 160, str(n), "sans", 84, 700, FG, ls="-3")
+          + c.text(22 + num_w + 12, 160, noun, "script", size, 700, FG) + "</g>")
     return c
 
 
 def card_experience():
-    return card_stat("experience", "INTERNSHIPS", "briefcase", INTERNSHIPS, "internships",
-                     f"+ {OPEN_SOURCE_ROLES} open-source role", T0["experience"])
+    return card_number("experience", "WORK", len(INTERNSHIPS), "internships", "Internships", T0["experience"])
+
+
+def card_publications():
+    return card_number("publications", "WRITE", PUBLICATIONS, "publications", "Publications", T0["publications"])
 
 
 def card_certs():
-    return card_stat("certifications", "CERTIFICATIONS", "award", CERTIFICATIONS, "certifications",
-                     f"+ {COURSES} course", T0["certs"])
+    return card_number("certifications", "LEARN", len(CERTIFICATIONS), "certifications", "Certifications", T0["certs"])
 
 
 # ───────────────────────────── main ─────────────────────────────
@@ -562,7 +551,7 @@ def main():
     cards += [card_repo(r, i, data["generated"]) for i, r in enumerate(data["repos"])]
     cards += [card_graph(data)]
     cards += [card_tile(s, ic, lab, title, i) for i, (s, _, ic, lab, title) in enumerate(TILES)]
-    cards += [card_experience(), card_certs()]
+    cards += [card_experience(), card_publications(), card_certs()]
     OUT.mkdir(exist_ok=True)
     keep = {f"{c.name}.svg" for c in cards}
     for stale in OUT.glob("repo-*.svg"):  # repo cards that are no longer featured
@@ -584,7 +573,7 @@ def main():
             "main{width:830px;margin:0 auto}main img{vertical-align:top}main>*{display:block;margin:0 0 16px;font-size:0}"
             ".row{text-align:justify;text-align-last:justify}</style><main>"
             f'<a href="#"><img src="hero.svg" width="100%"></a><a href="#"><img src="activity.svg" width="100%"></a>{repos}'
-            f'<a href="#"><img src="graph.svg" width="100%"></a><div class="row"><a href="#"><img src="experience.svg" width="49.2%"></a><a href="#"><img src="certifications.svg" width="49.2%"></a></div>'
+            f'<a href="#"><img src="graph.svg" width="100%"></a><div class="row"><a href="#"><img src="experience.svg" width="32.5%"></a><a href="#"><img src="publications.svg" width="32.5%"></a><a href="#"><img src="certifications.svg" width="32.5%"></a></div>'
             f'<div class="row">{tiles}</div></main>')
 
 
