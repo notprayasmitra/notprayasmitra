@@ -48,18 +48,12 @@ TILES = [
     ("tile-resume", f"{SITE}/june-2026-resume.pdf", "file", "DOWNLOAD · PDF", "Resume"),
     ("tile-contact", "mailto:notprayasmitra@proton.me", "mail", "CONTACT", "Say hello"),
 ]
-# (role, organisation, dates, duration · place) — copied from prayasmitra.dev, newest first.
-EXPERIENCE = [
-    ("Full Stack Developer Intern", "Skylabs Co.", "Oct 2026 – Dec 2026", "3 mos · Chennai, Tamil Nadu"),
-    ("Software Development Intern", "Intl. Assn. for Data Quality, Governance & Analytics (IADQGA)", "Jul 2026 – Dec 2026", "6 mos · Remote"),
-    ("Software Engineer Intern", "Indian Oil Corporation Ltd. (IOCL)", "May 2026 – Jun 2026", "2 mos · Vadodara, Gujarat"),
-]
-# (name, issuer · kind, issued)
-CERTIFICATIONS = [
-    ("Microsoft Elevate Educator – Explorer", "Microsoft Elevate · Credential", "Issued Sep 2026"),
-    ("Machine Learning Specialization", "Coursera · Course", "Issued Jun 2026"),
-    ("Microsoft Applied Skills: Generate reports with AI research agents", "Microsoft Learn · Certification", "Issued Dec 2025"),
-]
+# Stat cards, from prayasmitra.dev/experience and /certifications. (name shown on a chip, start/issue month)
+INTERNSHIPS = [("Skylabs", "2026-10"), ("IADQGA", "2026-07"), ("IOCL", "2026-05"), ("SAARC Masts", "2025-09")]
+OPEN_SOURCE_ROLES = 1   # Noctalia (not counted as an internship)
+CERTIFICATIONS = [("Microsoft Elevate", "2026-09"), ("Applied Skills · AI Agents", "2025-12")]
+COURSES = 1             # Coursera ML Specialization (not counted as a certification)
+
 # Shown when GitHub has no description for the repo (copy from the portfolio site).
 DESC_FALLBACK = {
     "api-resilience": "A FastAPI proxy that sits in front of external APIs and adds retries, exponential "
@@ -78,7 +72,7 @@ HEAT = ["#161616", "#3a3a3a", "#6e6e6e", "#b0b0b0", "#ffffff"]  # greyscale ramp
 
 W = 830
 # Page-level timeline: when each card starts playing (seconds). Top to bottom.
-T0 = {"hero": 0.0, "activity": 0.9, "repo": 2.0, "graph": 2.0, "tiles": 3.4, "experience": 4.1, "certs": 4.8}
+T0 = {"hero": 0.0, "activity": 0.9, "repo": 2.0, "graph": 2.0, "experience": 3.4, "certs": 3.6, "tiles": 4.4}
 
 FONT_FILES = {
     "sans": ROOT / "fonts" / "DMSans-latin-var.woff2",   # site body + headings (DM Sans)
@@ -338,17 +332,16 @@ def card_hero():
 
 
 def card_tile(stem, icon_name, label, title, idx):
-    w, h = 270, 112
+    w, h = 270, 64
     c = Card(stem, w, h, f"{title} ({label.title()})", f"Link tile: {title}")
     t = T0["tiles"] + idx * 0.15
     c.frame()
     c.add(f'<g {anim("rise", t)}>'
-          f'<rect x="18" y="18" width="38" height="38" rx="10" fill="{CHIP}" stroke="{BORDER}" stroke-opacity="{BORDER_OP}"/>'
-          + icon(icon_name, 26, 26, 22, ACCENT) +
-          f'<g {anim("nudge", t + 1.2)}>' + icon("arrow", w - 40, 20, 20, SUBTLE) + "</g>"
-          + c.text(20, 80, label, "mono", 10.5, 500, MUTED, ls="1.6")
-          + c.text(20, 100, title, "sans", 18, 600, FG, ls="-0.3") + "</g>")
-    # Accent line draws along the bottom edge.
+          f'<rect x="14" y="13" width="36" height="36" rx="10" fill="{CHIP}" stroke="{BORDER}" stroke-opacity="{BORDER_OP}"/>'
+          + icon(icon_name, 21, 20, 22, ACCENT)
+          + c.text(64, 28, label, "mono", 9.5, 500, MUTED, ls="1.5")
+          + c.text(64, 47, title, "sans", 16, 600, FG, ls="-0.2")
+          + f'<g {anim("nudge", t + 1.2)}>' + icon("arrow", w - 34, 22, 18, SUBTLE) + "</g></g>")
     c.add(f'<rect x="1" y="{h - 3}" width="{w - 2}" height="2" fill="{ACCENT}" fill-opacity=".85" {anim("growx", t + 0.35)} '
           f'clip-path="url(#edge)"/>')
     c.parts.insert(0, f'<defs><clipPath id="edge"><rect x="1" y="{h - 20}" width="{w - 2}" height="19" rx="14"/></clipPath></defs>')
@@ -525,44 +518,44 @@ def stamp_readme(cards):
     readme.write_text(text)
 
 
-def card_list(name, title, count, icon_name, rows, t, timeline):
-    """A titled list: (primary, secondary, right-top, right-bottom) rows, optionally on a timeline."""
-    h = 84 + len(rows) * 64 + 12
-    c = Card(name, W, h, title, title + ": " + "; ".join(f"{r[0]} — {r[1]}" for r in rows))
+def month_label(ym):
+    return datetime.strptime(ym, "%Y-%m").strftime("%b %Y")
+
+
+def card_stat(name, label, icon_name, items, noun, extra, t):
+    """Side-by-side stat card (410x170): big count, what it counts, extra note, one chip per item."""
+    w, h = 410, 170
+    n = len(items)
+    since = month_label(min(d for _, d in items))
+    c = Card(name, w, h, f"{n} {noun} completed",
+             f"{n} {noun} completed since {since}: " + ", ".join(i for i, _ in items) + f". {extra}")
     c.frame()
-    c.add(f'<g {anim("rise", t)}>' + icon(icon_name, 32, 28, 20, FG)
-          + c.text(62, 44, title, "sans", 17, 600, FG, ls="-0.2")
-          + c.text(W - 32, 44, count, "mono", 11, 400, MUTED, anchor="end") + "</g>")
-    if timeline and len(rows) > 1:
-        y1, y2 = 104, 84 + (len(rows) - 1) * 64 + 20
-        c.add(f'<line x1="41" x2="41" y1="{y1}" y2="{y2}" stroke="#fff" stroke-opacity=".14" '
-              + (f'stroke-dasharray="{y2 - y1}" style="--len:{y2 - y1};--d:{t + 0.2:.2f}s" class="a draw"' if not STATIC else "") + "/>")
-    for i, (a, b, rt, rb) in enumerate(rows):
-        y = 100 + i * 64
-        d = t + 0.2 + i * 0.16
-        right = W - 32
-        name_w = right - 62 - 190
-        a_ln = wrap(a, name_w, "sans", 15.5, 600, 1)[0]
-        b_ln = wrap(b, name_w, "sans", 13.5, 400, 1)[0]
-        marker = (f'<circle cx="41" cy="{y - 5}" r="4.5" fill="{FG}"/>' if timeline
-                  else f'<rect x="32" y="{y - 20}" width="30" height="30" rx="8" fill="{CHIP}" stroke="{BORDER}" stroke-opacity="{BORDER_OP}"/>'
-                       + icon("award", 38, y - 14, 18, MUTED, 1.6))
-        tx = 62 if timeline else 76
-        c.add(f'<g {anim("rise", d)}>' + marker + c.text(tx, y, a_ln, "sans", 15.5, 600, FG)
-              + c.text(tx, y + 21, b_ln, "sans", 13.5, 400, MUTED)
-              + c.text(right, y, rt, "mono", 12, 400, FG, anchor="end")
-              + (c.text(right, y + 21, rb, "mono", 11, 400, MUTED, anchor="end") if rb else "") + "</g>")
+    c.add(f'<g {anim("rise", t)}>'
+          f'<rect x="22" y="20" width="30" height="30" rx="9" fill="{CHIP}" stroke="{BORDER}" stroke-opacity="{BORDER_OP}"/>'
+          + icon(icon_name, 28, 26, 18, FG, 1.6)
+          + c.text(64, 39, label, "mono", 11, 500, MUTED, ls="1.6")
+          + c.text(w - 24, 39, f"since {since}", "mono", 11, 400, SUBTLE, anchor="end") + "</g>")
+    c.add(f'<g {anim("rise", t + 0.15)}>' + c.text(22, 107, str(n), "sans", 64, 700, FG, ls="-2")
+          + c.text(22 + text_width(str(n), "sans", 64, 700) + 16, 91, noun, "sans", 18, 600, FG)
+          + c.text(22 + text_width(str(n), "sans", 64, 700) + 16, 110, "completed", "sans", 14, 400, MUTED)
+          + c.text(w - 24, 107, extra, "mono", 11, 400, MUTED, anchor="end") + "</g>")
+    x = 22
+    for i, (nm, _) in enumerate(items):
+        cw = text_width(nm, "mono", 11) + 22
+        c.add(f'<g {anim("rise", t + 0.35 + i * 0.1)}><rect x="{x:g}" y="130" width="{cw:.1f}" height="24" rx="12" fill="{CHIP}" '
+              f'stroke="{BORDER}" stroke-opacity="{BORDER_OP}"/>' + c.text(x + cw / 2, 146, nm, "mono", 11, 400, FG, anchor="middle") + "</g>")
+        x += cw + 8
     return c
 
 
 def card_experience():
-    rows = [(r, o, d, m) for r, o, d, m in EXPERIENCE]
-    return card_list("experience", "Internships", f"{len(rows)} roles", "briefcase", rows, T0["experience"], True)
+    return card_stat("experience", "INTERNSHIPS", "briefcase", INTERNSHIPS, "internships",
+                     f"+ {OPEN_SOURCE_ROLES} open-source role", T0["experience"])
 
 
 def card_certs():
-    rows = [(n, i, d, "") for n, i, d in CERTIFICATIONS]
-    return card_list("certifications", "Certifications & Courses", f"{len(rows)} credentials", "award", rows, T0["certs"], False)
+    return card_stat("certifications", "CERTIFICATIONS", "award", CERTIFICATIONS, "certifications",
+                     f"+ {COURSES} course", T0["certs"])
 
 
 # ───────────────────────────── main ─────────────────────────────
@@ -594,8 +587,8 @@ def main():
             "main{width:830px;margin:0 auto}main img{vertical-align:top}main>*{display:block;margin:0 0 16px;font-size:0}"
             ".row{text-align:justify;text-align-last:justify}</style><main>"
             f'<a href="#"><img src="hero.svg" width="100%"></a><a href="#"><img src="activity.svg" width="100%"></a>{repos}'
-            f'<a href="#"><img src="graph.svg" width="100%"></a><div class="row">{tiles}</div>'
-            f'<a href="#"><img src="experience.svg" width="100%"></a><a href="#"><img src="certifications.svg" width="100%"></a></main>')
+            f'<a href="#"><img src="graph.svg" width="100%"></a><div class="row"><a href="#"><img src="experience.svg" width="49.2%"></a><a href="#"><img src="certifications.svg" width="49.2%"></a></div>'
+            f'<div class="row">{tiles}</div></main>')
 
 
 if __name__ == "__main__":
