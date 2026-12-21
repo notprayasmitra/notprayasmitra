@@ -17,7 +17,9 @@ Data comes from data/profile.json, refreshed daily by .github/workflows/profile-
 Requires: fonttools, brotli (woff2), pillow (optional, portrait). See requirements.txt.
 """
 import base64
+import hashlib
 import json
+import re
 import math
 import os
 import shutil
@@ -495,6 +497,20 @@ def card_graph(data):
     return c
 
 
+def stamp_readme(cards):
+    """Append ?v=<content hash> to each card URL in README.md.
+
+    GitHub serves README images through a caching proxy keyed by URL, so an unchanged URL can
+    show a stale card for a long time. A new hash is a new URL, i.e. a guaranteed fresh fetch.
+    """
+    readme = ROOT / "README.md"
+    text = readme.read_text()
+    for c in cards:
+        h = hashlib.sha1((OUT / f"{c.name}.svg").read_bytes()).hexdigest()[:8]
+        text = re.sub(rf"(\./cards/{re.escape(c.name)}\.svg)(\?v=[0-9a-f]+)?", rf"\1?v={h}", text)
+    readme.write_text(text)
+
+
 # ───────────────────────────── main ─────────────────────────────
 def main():
     data = load()
@@ -512,6 +528,8 @@ def main():
         (OUT / f"{c.name}.svg").write_text(c.render())
     sizes = ", ".join(f"{c.name} {len((OUT / (c.name + '.svg')).read_bytes()) // 1024}K" for c in cards)
     print(f"{'STATIC ' if STATIC else ''}wrote {len(cards)} cards to {OUT.relative_to(ROOT)}/ ({sizes})")
+    if not STATIC:
+        stamp_readme(cards)
     if STATIC:  # a page laid out like the README, for screenshots
         tiles = "".join(f'<a href="#"><img src="{s}.svg" width="32.5%"></a>' for s, *_ in TILES)
         repos = "".join(f'<a href="#"><img src="repo-{r["name"]}.svg" width="100%"></a>' for r in data["repos"])

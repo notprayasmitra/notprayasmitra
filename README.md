@@ -1,14 +1,14 @@
 <div align="center">
 
-<a href="https://prayasmitra.dev"><img src="./cards/hero.svg" alt="Prayas Mitra — Software Developer. I’m not lazy, I’m just in energy-saving mode..." width="100%"></a>
+<a href="https://prayasmitra.dev"><img src="./cards/hero.svg?v=f170dfe9" alt="Prayas Mitra — Software Developer. I’m not lazy, I’m just in energy-saving mode..." width="100%"></a>
 
-<a href="https://prayasmitra.dev"><img src="./cards/tile-website.svg" alt="Website: prayasmitra.dev" width="32.5%"></a>
-<a href="https://prayasmitra.dev/june-2026-resume.pdf"><img src="./cards/tile-resume.svg" alt="Resume (PDF)" width="32.5%"></a>
-<a href="mailto:notprayasmitra@proton.me"><img src="./cards/tile-contact.svg" alt="Say hello by email" width="32.5%"></a>
+<a href="https://prayasmitra.dev"><img src="./cards/tile-website.svg?v=efcff40e" alt="Website: prayasmitra.dev" width="32.5%"></a>
+<a href="https://prayasmitra.dev/june-2026-resume.pdf"><img src="./cards/tile-resume.svg?v=67966b2b" alt="Resume (PDF)" width="32.5%"></a>
+<a href="mailto:notprayasmitra@proton.me"><img src="./cards/tile-contact.svg?v=e1d0d3ab" alt="Say hello by email" width="32.5%"></a>
 
-<a href="https://github.com/notprayasmitra?tab=overview"><img src="./cards/activity.svg" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
+<a href="https://github.com/notprayasmitra?tab=overview"><img src="./cards/activity.svg?v=ef813b8b" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
 
-<a href="https://github.com/notprayasmitra"><img src="./cards/graph.svg" alt="Contribution graph for the last year" width="100%"></a>
+<a href="https://github.com/notprayasmitra"><img src="./cards/graph.svg?v=451fbe16" alt="Contribution graph for the last year" width="100%"></a>
 
 </div>
 
