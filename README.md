@@ -2,9 +2,9 @@
 
 <a href="https://prayasmitra.dev"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/hero.svg?v=d4df5db2" alt="Prayas Mitra — Software Developer. I’m not lazy, I’m just in energy-saving mode..." width="100%"></a>
 
-<a href="https://github.com/notprayasmitra?tab=overview"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/activity.svg?v=e37060ba" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
+<a href="https://github.com/notprayasmitra?tab=overview"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/activity.svg?v=562fed4b" alt="Contributions per month, with current streak, active days and busiest day" width="100%"></a>
 
-<a href="https://github.com/notprayasmitra"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/graph.svg?v=0e54507f" alt="Contribution graph for the last year" width="100%"></a>
+<a href="https://github.com/notprayasmitra"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/graph.svg?v=eba1bf63" alt="Contribution graph for the last year" width="100%"></a>
 
 <a href="https://prayasmitra.dev/experience"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/experience.svg?v=3a8f29d2" alt="4 internships" width="32.5%"></a>
 <a href="https://prayasmitra.dev"><img src="https://raw.githubusercontent.com/notprayasmitra/notprayasmitra/main/cards/publications.svg?v=86781ac1" alt="0 publications" width="32.5%"></a>
